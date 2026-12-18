@@ -79,6 +79,7 @@ export default function OverviewPage() {
             <Button
               variant="outline"
               size="sm"
+              nativeButton={false}
               render={<Link href="/calendar" />}
             >
               Open calendar
@@ -132,6 +133,7 @@ export default function OverviewPage() {
             <div className="mt-4 grid gap-2">
               <Button
                 className="justify-start bg-[var(--brand)] hover:bg-[var(--brand-strong)]"
+                nativeButton={false}
                 render={<Link href="/compose" />}
               >
                 Compose & schedule
@@ -139,6 +141,7 @@ export default function OverviewPage() {
               <Button
                 variant="outline"
                 className="justify-start"
+                nativeButton={false}
                 render={<Link href="/inbox" />}
               >
                 Reply to inbox ({unread})
@@ -146,6 +149,7 @@ export default function OverviewPage() {
               <Button
                 variant="outline"
                 className="justify-start"
+                nativeButton={false}
                 render={<Link href="/analytics" />}
               >
                 Review analytics
@@ -153,6 +157,7 @@ export default function OverviewPage() {
               <Button
                 variant="outline"
                 className="justify-start"
+                nativeButton={false}
                 render={<Link href="/competitors" />}
               >
                 Compare competitors

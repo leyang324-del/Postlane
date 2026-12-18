@@ -211,6 +211,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Badge>
             <Button
               size="sm"
+              nativeButton={false}
               className="bg-[var(--brand)] hover:bg-[var(--brand-strong)]"
               render={<Link href="/compose" />}
             >
