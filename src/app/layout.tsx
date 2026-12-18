@@ -13,9 +13,11 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Postlane — Social command center",
+  title: "Postlane — Social website workspace",
   description:
-    "Schedule posts, manage inbox, track analytics and competitors across brands — Metricool-style social media management.",
+    "Website-first social scheduler: per-platform drafts, campaigns, timed publishing, and PDF reports.",
+  manifest: "/manifest.webmanifest",
+  applicationName: "Postlane",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

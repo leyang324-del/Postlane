@@ -1,15 +1,17 @@
-# Postlane
+# Postlane (website version)
 
-Metricool-style social media command center with **per-platform drafts**, **timed publishing**, **campaigns**, and **PDF reports**.
+Browser-first social media workspace (Metricool-style). A native app can follow once this website workflow is proven.
 
 ## What it does
 
-1. **Compose** — different caption + schedule time for each network (Instagram, Facebook, LinkedIn, TikTok, YouTube, X/Twitter, Threads, Pinterest, WhatsApp, Telegram, Google Business).
-2. **Calendar** — see every platform slot; due scheduled items auto-publish in sample mode.
-3. **Campaigns** — plan a multi-platform campaign, draft posts (including tweets), run it, complete it, download a **PDF report**.
-4. **Inbox / Analytics / Competitors / Brands** — supporting Metricool-like workflows on sample data.
+1. **Landing (`/`)** — product website entry
+2. **Workspace (`/dashboard`)** — brand overview and quick actions
+3. **Compose** — different caption + schedule time per network (Instagram, Facebook, LinkedIn, TikTok, YouTube, X/Twitter, Threads, Pinterest, WhatsApp, Telegram, Google Business)
+4. **Calendar** — every network slot; due items auto-publish in sample mode
+5. **Campaigns** — plan, draft (including tweets), run, complete, download **PDF report**
+6. **Inbox / Analytics / Competitors / Brands** — supporting workflows on sample data
 
-Publishing is **sample mode** until live social API credentials are connected. The UI and scheduling engine are ready for that next step.
+Publishing is **sample mode** until live social API credentials are connected.
 
 ## Run locally
 

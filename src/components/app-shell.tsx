@@ -35,7 +35,7 @@ import {
 } from "@/components/ui/sheet";
 
 const NAV = [
-  { href: "/", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
   { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/compose", label: "Compose", icon: PenSquare },
   { href: "/campaigns", label: "Campaigns", icon: Megaphone },
@@ -43,6 +43,14 @@ const NAV = [
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/competitors", label: "Competitors", icon: Radar },
   { href: "/brands", label: "Brands", icon: Tags },
+];
+
+const MOBILE_DOCK = [
+  { href: "/dashboard", label: "Home", icon: LayoutDashboard },
+  { href: "/compose", label: "Compose", icon: PenSquare },
+  { href: "/calendar", label: "Calendar", icon: CalendarDays },
+  { href: "/campaigns", label: "Campaigns", icon: Megaphone },
+  { href: "/inbox", label: "Inbox", icon: Inbox },
 ];
 
 function NavLinks({
@@ -58,7 +66,9 @@ function NavLinks({
     <nav className="flex flex-col gap-1">
       {NAV.map(({ href, label, icon: Icon }) => {
         const active =
-          href === "/" ? pathname === "/" : pathname.startsWith(href);
+          href === "/dashboard"
+            ? pathname === "/dashboard"
+            : pathname.startsWith(href);
         return (
           <Link
             key={href}
@@ -94,6 +104,7 @@ function NavLinks({
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const { state, activeBrand, setActiveBrandId, brandInbox, ready } =
     useStore();
   const [open, setOpen] = useState(false);
@@ -160,12 +171,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <NavLinks unread={unread} />
 
-          <div className="mt-auto rounded-2xl border border-teal-900/10 bg-white/60 p-3 text-xs text-[var(--ink-muted)]">
-            <p className="font-medium text-[var(--ink)]">Sample data mode</p>
-            <p className="mt-1 leading-relaxed">
-              Demo brands and metrics. Connect real networks later when you
-              share API requirements.
-            </p>
+          <div className="mt-auto space-y-3">
+            <Link
+              href="/"
+              className="block rounded-xl px-3 py-2 text-xs font-medium text-[var(--ink-muted)] hover:bg-white/70 hover:text-[var(--ink)]"
+            >
+              ← Website home
+            </Link>
+            <div className="rounded-2xl border border-teal-900/10 bg-white/60 p-3 text-xs text-[var(--ink-muted)]">
+              <p className="font-medium text-[var(--ink)]">Website beta</p>
+              <p className="mt-1 leading-relaxed">
+                Browser-first product. Sample publishing today; live APIs and a
+                native app when you are ready.
+              </p>
+            </div>
           </div>
         </aside>
 
@@ -189,10 +208,34 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     Postlane
                   </SheetTitle>
                 </SheetHeader>
+                <div className="mb-4">
+                  <Select
+                    value={activeBrand.id}
+                    onValueChange={(v) => v && setActiveBrandId(v)}
+                  >
+                    <SelectTrigger className="w-full bg-white/80">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {state.brands.map((b) => (
+                        <SelectItem key={b.id} value={b.id}>
+                          {b.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
                 <NavLinks
                   unread={unread}
                   onNavigate={() => setOpen(false)}
                 />
+                <Link
+                  href="/"
+                  onClick={() => setOpen(false)}
+                  className="mt-4 block px-3 text-xs text-[var(--ink-muted)]"
+                >
+                  ← Website home
+                </Link>
               </SheetContent>
             </Sheet>
 
@@ -209,7 +252,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               variant="secondary"
               className="hidden bg-amber-100 text-amber-950 sm:inline-flex"
             >
-              Sample data
+              Website
             </Badge>
             <Button
               size="sm"
@@ -221,7 +264,40 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Button>
           </header>
 
-          <main className="flex-1 px-4 py-6 md:px-6">{children}</main>
+          <main className="flex-1 px-4 py-6 pb-24 md:px-6 md:pb-6">
+            {children}
+          </main>
+
+          <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-teal-900/10 bg-[var(--panel)]/95 px-2 py-2 backdrop-blur-md md:hidden">
+            <div className="mx-auto flex max-w-lg items-stretch justify-between gap-1">
+              {MOBILE_DOCK.map(({ href, label, icon: Icon }) => {
+                const active =
+                  href === "/dashboard"
+                    ? pathname === "/dashboard"
+                    : pathname.startsWith(href);
+                return (
+                  <Link
+                    key={href}
+                    href={href}
+                    className={cn(
+                      "flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 py-2 text-[10px] font-medium",
+                      active
+                        ? "bg-teal-100 text-teal-950"
+                        : "text-[var(--ink-muted)]",
+                    )}
+                  >
+                    <span className="relative">
+                      <Icon className="size-4" />
+                      {href === "/inbox" && unread > 0 ? (
+                        <span className="absolute -right-2 -top-1 size-1.5 rounded-full bg-teal-600" />
+                      ) : null}
+                    </span>
+                    {label}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
         </div>
       </div>
     </div>
