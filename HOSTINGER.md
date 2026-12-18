@@ -33,10 +33,12 @@ Use these values:
 | Field | Value |
 |-------|--------|
 | Application type | `next` / Next.js |
-| Node.js version | `20` or `22` |
+| Node.js version | `22` (preferred) or `20` |
 | Build script | `build` |
 | Output directory | `.next` |
 | Entry file | leave empty (ignored for Next.js) |
+
+`npm run build` uses `next build --webpack` so Hostinger sandboxes that block Turbopack worker TCP still succeed.
 
 Hostinger applies `output: "standalone"` automatically.
 

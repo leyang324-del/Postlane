@@ -1,16 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  // Hostinger sandboxes block Turbopack child-process TCP.
+  // Keep workerThreads for any remaining Turbopack evaluation.
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
 };
 
