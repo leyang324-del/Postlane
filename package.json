@@ -2,10 +2,13 @@
   "name": "postlane",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev -H 127.0.0.1 -p 3457",
     "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 3457",
+    "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
