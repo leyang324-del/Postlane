@@ -1,4 +1,4 @@
-import type { AppState, AnalyticsPoint } from "@/lib/types";
+import type { AppState, AnalyticsPoint, PlatformVariant } from "@/lib/types";
 
 /** Fixed demo epoch so prerender stays deterministic. */
 const DEMO_NOW = Date.UTC(2026, 11, 18, 12, 0, 0);
@@ -26,6 +26,23 @@ function buildAnalytics(baseFollowers: number): AnalyticsPoint[] {
   return points;
 }
 
+function variant(
+  platform: PlatformVariant["platform"],
+  caption: string,
+  dayOffset: number,
+  hour: number,
+  status: PlatformVariant["status"] = "scheduled",
+): PlatformVariant {
+  return {
+    platform,
+    caption,
+    scheduledAt: atOffset(dayOffset, hour),
+    status,
+    publishedAt: status === "published" ? atOffset(dayOffset, hour) : undefined,
+    publishMode: status === "published" ? "sample" : undefined,
+  };
+}
+
 export const SEED_STATE: AppState = {
   activeBrandId: "brand-aurora",
   brands: [
@@ -34,7 +51,15 @@ export const SEED_STATE: AppState = {
       name: "Aurora Goods",
       handle: "@auroragoods",
       color: "#0F766E",
-      platforms: ["instagram", "facebook", "tiktok", "linkedin"],
+      platforms: [
+        "instagram",
+        "facebook",
+        "tiktok",
+        "linkedin",
+        "x",
+        "threads",
+        "pinterest",
+      ],
       followers: 28450,
     },
     {
@@ -42,7 +67,14 @@ export const SEED_STATE: AppState = {
       name: "Northline Coffee",
       handle: "@northlinecoffee",
       color: "#B45309",
-      platforms: ["instagram", "facebook", "google_business", "x"],
+      platforms: [
+        "instagram",
+        "facebook",
+        "google_business",
+        "x",
+        "whatsapp",
+        "telegram",
+      ],
       followers: 12120,
     },
     {
@@ -50,7 +82,14 @@ export const SEED_STATE: AppState = {
       name: "Pixelcraft Studio",
       handle: "@pixelcraft",
       color: "#1D4ED8",
-      platforms: ["instagram", "linkedin", "youtube", "tiktok"],
+      platforms: [
+        "instagram",
+        "linkedin",
+        "youtube",
+        "tiktok",
+        "threads",
+        "x",
+      ],
       followers: 19880,
     },
   ],
@@ -58,75 +97,164 @@ export const SEED_STATE: AppState = {
     {
       id: "post-1",
       brandId: "brand-aurora",
-      platforms: ["instagram", "facebook"],
-      caption:
-        "Morning light, better materials. Our spring linen drop is live — soft, durable, made to last.",
       mediaLabel: "linen-drop.jpg",
-      scheduledAt: atOffset(0, 9),
-      status: "scheduled",
       firstComment: "Shop the drop → link in bio",
+      createdAt: atOffset(-1, 9),
+      variants: [
+        variant(
+          "instagram",
+          "Morning light, better materials. Our spring linen drop is live — soft, durable, made to last.",
+          0,
+          9,
+        ),
+        variant(
+          "facebook",
+          "Spring linen is live. Soft, durable pieces made to last — shop the Aurora drop today.",
+          0,
+          10,
+        ),
+        variant(
+          "threads",
+          "Linen drop is up. Built for everyday, not just photos.",
+          0,
+          11,
+        ),
+      ],
     },
     {
       id: "post-2",
       brandId: "brand-aurora",
-      platforms: ["tiktok"],
-      caption: "3 ways to style one tote for the whole week ✨ #AuroraGoods",
       mediaLabel: "tote-styles.mp4",
-      scheduledAt: atOffset(1, 18),
-      status: "scheduled",
+      createdAt: atOffset(-1, 12),
+      variants: [
+        variant(
+          "tiktok",
+          "3 ways to style one tote for the whole week ✨ #AuroraGoods",
+          1,
+          18,
+        ),
+        variant(
+          "pinterest",
+          "Week-of tote outfits — pin this for packing light.",
+          1,
+          19,
+        ),
+      ],
     },
     {
       id: "post-3",
       brandId: "brand-aurora",
-      platforms: ["linkedin"],
-      caption:
-        "Behind the numbers: how we cut packaging waste 38% without raising prices.",
-      scheduledAt: atOffset(2, 12),
-      status: "draft",
+      createdAt: atOffset(0, 8),
+      variants: [
+        variant(
+          "linkedin",
+          "Behind the numbers: how we cut packaging waste 38% without raising prices.",
+          2,
+          12,
+          "draft",
+        ),
+        variant(
+          "x",
+          "We cut packaging waste 38% without raising prices. Here's what changed.",
+          2,
+          13,
+          "draft",
+        ),
+      ],
     },
     {
       id: "post-4",
       brandId: "brand-aurora",
-      platforms: ["instagram"],
-      caption: "Sold out once. Restocked with care. Thank you for waiting.",
       mediaLabel: "restock-carousel.jpg",
-      scheduledAt: atOffset(-2, 14),
-      status: "published",
+      createdAt: atOffset(-3, 10),
+      variants: [
+        variant(
+          "instagram",
+          "Sold out once. Restocked with care. Thank you for waiting.",
+          -2,
+          14,
+          "published",
+        ),
+      ],
     },
     {
       id: "post-5",
       brandId: "brand-northline",
-      platforms: ["instagram", "facebook"],
-      caption:
-        "Single-origin Ethiopia on pour-over this week. Bright citrus, soft finish.",
-      scheduledAt: atOffset(0, 8),
-      status: "scheduled",
+      createdAt: atOffset(-1, 7),
+      variants: [
+        variant(
+          "instagram",
+          "Single-origin Ethiopia on pour-over this week. Bright citrus, soft finish.",
+          0,
+          8,
+        ),
+        variant(
+          "whatsapp",
+          "This week’s pour-over: Ethiopia. Bright citrus, soft finish. Reply YES for the tasting notes.",
+          0,
+          9,
+        ),
+        variant(
+          "telegram",
+          "Channel update: Ethiopia pour-over is on. Tasting notes inside.",
+          0,
+          10,
+        ),
+      ],
     },
     {
       id: "post-6",
       brandId: "brand-northline",
-      platforms: ["google_business"],
-      caption: "Weekend hours: Sat–Sun 8am–4pm. Walk-ins welcome.",
-      scheduledAt: atOffset(3, 7),
-      status: "scheduled",
+      createdAt: atOffset(0, 6),
+      variants: [
+        variant(
+          "google_business",
+          "Weekend hours: Sat–Sun 8am–4pm. Walk-ins welcome.",
+          3,
+          7,
+        ),
+      ],
     },
     {
       id: "post-7",
       brandId: "brand-pixelcraft",
-      platforms: ["youtube", "linkedin"],
-      caption:
-        "Case study: redesigning a checkout flow that lifted conversion 19%.",
-      scheduledAt: atOffset(1, 10),
-      status: "scheduled",
+      createdAt: atOffset(-1, 9),
+      variants: [
+        variant(
+          "youtube",
+          "Case study: redesigning a checkout flow that lifted conversion 19%.",
+          1,
+          10,
+        ),
+        variant(
+          "linkedin",
+          "New case study: +19% conversion after a checkout redesign. Process notes inside.",
+          1,
+          11,
+        ),
+      ],
     },
     {
       id: "post-8",
       brandId: "brand-pixelcraft",
-      platforms: ["tiktok", "instagram"],
-      caption: "UI tip in 20 seconds: hierarchy before color.",
       mediaLabel: "ui-tip.mp4",
-      scheduledAt: atOffset(4, 16),
-      status: "draft",
+      createdAt: atOffset(0, 10),
+      variants: [
+        variant(
+          "tiktok",
+          "UI tip in 20 seconds: hierarchy before color.",
+          4,
+          16,
+          "draft",
+        ),
+        variant(
+          "instagram",
+          "Hierarchy before color — a 20-second UI tip.",
+          4,
+          17,
+          "draft",
+        ),
+      ],
     },
   ],
   inbox: [
@@ -238,6 +366,56 @@ export const SEED_STATE: AppState = {
       followers: 33400,
       engagementRate: 2.2,
       postsPerWeek: 3,
+    },
+  ],
+  campaigns: [
+    {
+      id: "camp-1",
+      brandId: "brand-aurora",
+      name: "Spring Linen Launch",
+      goal: "Drive awareness and product page visits for the linen drop.",
+      platforms: ["instagram", "facebook", "x", "threads", "pinterest"],
+      status: "running",
+      startAt: atOffset(-1, 8),
+      endAt: atOffset(7, 20),
+      posts: [
+        {
+          id: "cp-1",
+          platform: "instagram",
+          caption: "Linen that works harder than your feed. Drop is live.",
+          scheduledAt: atOffset(0, 9),
+          status: "scheduled",
+        },
+        {
+          id: "cp-2",
+          platform: "x",
+          caption: "Spring linen drop is live. Soft goods, serious durability.",
+          scheduledAt: atOffset(0, 12),
+          status: "scheduled",
+        },
+        {
+          id: "cp-3",
+          platform: "threads",
+          caption: "One tote. Whole week. Linen drop notes.",
+          scheduledAt: atOffset(1, 10),
+          status: "draft",
+        },
+        {
+          id: "cp-4",
+          platform: "pinterest",
+          caption: "Spring linen moodboard — pin & shop.",
+          scheduledAt: atOffset(2, 15),
+          status: "draft",
+        },
+        {
+          id: "cp-5",
+          platform: "facebook",
+          caption: "Meet the spring linen collection — limited restock.",
+          scheduledAt: atOffset(-1, 16),
+          status: "published",
+          publishedAt: atOffset(-1, 16),
+        },
+      ],
     },
   ],
   analyticsByBrand: {

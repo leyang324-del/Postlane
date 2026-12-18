@@ -1,33 +1,30 @@
 # Postlane
 
-Metricool-style social media command center: multi-brand scheduling, unified inbox, analytics, competitor tracking, and a local AI caption assistant.
+Metricool-style social media command center with **per-platform drafts**, **timed publishing**, **campaigns**, and **PDF reports**.
 
-## Features (v1)
+## What it does
 
-- **Overview** — brand snapshot, upcoming posts, quick actions
-- **Calendar** — week view, status colors, best-time hints
-- **Compose** — multi-network posts, first comment, drafts / schedule
-- **Inbox** — comments, DMs, mentions, reviews with local replies
-- **Analytics** — reach trend, engagement, CSV export
-- **Competitors** — engagement and posting-pace comparison
-- **Brands** — switch and create brands; reset sample data
+1. **Compose** — different caption + schedule time for each network (Instagram, Facebook, LinkedIn, TikTok, YouTube, X/Twitter, Threads, Pinterest, WhatsApp, Telegram, Google Business).
+2. **Calendar** — see every platform slot; due scheduled items auto-publish in sample mode.
+3. **Campaigns** — plan a multi-platform campaign, draft posts (including tweets), run it, complete it, download a **PDF report**.
+4. **Inbox / Analytics / Competitors / Brands** — supporting Metricool-like workflows on sample data.
 
-Data is **sample / localStorage** so the app runs without social API keys. Real publishing can be wired when you provide credentials and extra requirements.
+Publishing is **sample mode** until live social API credentials are connected. The UI and scheduling engine are ready for that next step.
 
 ## Run locally
 
 ```bash
 npm install
-npm run dev -- -H 127.0.0.1 -p 3457
+npm run dev
 ```
 
 Open [http://127.0.0.1:3457](http://127.0.0.1:3457).
 
 ```bash
 npm run build
-npm start -- -H 127.0.0.1 -p 3457
+npm start
 ```
 
 ## Stack
 
-Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui.
+Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, jsPDF.

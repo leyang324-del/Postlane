@@ -2,11 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { PlatformPills } from "@/components/platform-pills";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useStore } from "@/lib/store";
-import { STATUS_LABELS, formatDateTime } from "@/lib/platforms";
+import { flattenVariants } from "@/lib/post-helpers";
+import {
+  PLATFORM_LABELS,
+  STATUS_LABELS,
+  formatDateTime,
+} from "@/lib/platforms";
 import { cn } from "@/lib/utils";
 
 function startOfWeek(d: Date) {
@@ -26,9 +30,9 @@ function addDays(d: Date, n: number) {
 const BEST_HOURS = [8, 9, 11, 12, 17, 18, 19];
 
 export default function CalendarPage() {
-  const { brandPosts, updatePostStatus } = useStore();
+  const { brandPosts, updateVariantStatus } = useStore();
   const [anchor, setAnchor] = useState<Date | null>(null);
-  const [todayKey, setTodayKey] = useState<string>("");
+  const [todayKey, setTodayKey] = useState("");
 
   useEffect(() => {
     const now = new Date();
@@ -36,22 +40,20 @@ export default function CalendarPage() {
     setTodayKey(now.toDateString());
   }, []);
 
+  const variants = useMemo(() => flattenVariants(brandPosts), [brandPosts]);
+
   const days = useMemo(
     () =>
-      anchor
-        ? Array.from({ length: 7 }, (_, i) => addDays(anchor, i))
-        : [],
+      anchor ? Array.from({ length: 7 }, (_, i) => addDays(anchor, i)) : [],
     [anchor],
   );
 
   const byDay = useMemo(() => {
-    const map = new Map<string, typeof brandPosts>();
-    for (const day of days) {
-      map.set(day.toDateString(), []);
-    }
-    for (const post of brandPosts) {
-      const key = new Date(post.scheduledAt).toDateString();
-      if (map.has(key)) map.get(key)!.push(post);
+    const map = new Map<string, typeof variants>();
+    for (const day of days) map.set(day.toDateString(), []);
+    for (const item of variants) {
+      const key = new Date(item.scheduledAt).toDateString();
+      if (map.has(key)) map.get(key)!.push(item);
     }
     for (const list of map.values()) {
       list.sort(
@@ -60,7 +62,7 @@ export default function CalendarPage() {
       );
     }
     return map;
-  }, [brandPosts, days]);
+  }, [variants, days]);
 
   if (!anchor) {
     return (
@@ -76,10 +78,11 @@ export default function CalendarPage() {
         <div>
           <p className="text-sm font-medium text-teal-800">Calendar</p>
           <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl tracking-tight text-[var(--ink)]">
-            Content calendar
+            Multi-platform calendar
           </h1>
           <p className="mt-1 text-sm text-[var(--ink-muted)]">
-            Color-coded week view with best-time hints for reach.
+            Each card is one network post with its own time. Due scheduled items
+            auto-publish in sample mode.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -162,55 +165,62 @@ export default function CalendarPage() {
                 {items.length === 0 ? (
                   <p className="text-[11px] text-[var(--ink-muted)]">Empty</p>
                 ) : (
-                  items.map((post) => (
+                  items.map((item) => (
                     <div
-                      key={post.id}
+                      key={`${item.postId}-${item.platform}-${item.scheduledAt}`}
                       className={cn(
                         "rounded-xl border p-2 text-left",
-                        post.status === "draft" &&
+                        item.status === "draft" &&
                           "border-amber-200 bg-amber-50/80",
-                        post.status === "scheduled" &&
+                        item.status === "scheduled" &&
                           "border-teal-200 bg-teal-50/70",
-                        post.status === "published" &&
+                        item.status === "published" &&
                           "border-sky-200 bg-sky-50/70",
-                        post.status === "failed" &&
+                        item.status === "failed" &&
                           "border-rose-200 bg-rose-50/70",
                       )}
                     >
-                      <p className="text-[10px] font-medium text-[var(--ink-muted)]">
-                        {formatDateTime(post.scheduledAt)}
+                      <p className="text-[10px] font-semibold text-[var(--ink)]">
+                        {PLATFORM_LABELS[item.platform]}
+                      </p>
+                      <p className="text-[10px] text-[var(--ink-muted)]">
+                        {formatDateTime(item.scheduledAt)}
                       </p>
                       <p className="mt-1 line-clamp-3 text-xs text-[var(--ink)]">
-                        {post.caption}
+                        {item.caption}
                       </p>
-                      <PlatformPills
-                        platforms={post.platforms}
-                        className="mt-2"
-                      />
                       <div className="mt-2 flex flex-wrap gap-1">
                         <Badge variant="secondary" className="text-[10px]">
-                          {STATUS_LABELS[post.status]}
+                          {STATUS_LABELS[item.status]}
                         </Badge>
-                        {post.status === "draft" ? (
+                        {item.status === "draft" ? (
                           <button
                             type="button"
                             className="text-[10px] font-medium text-teal-800 underline"
                             onClick={() =>
-                              updatePostStatus(post.id, "scheduled")
+                              updateVariantStatus(
+                                item.postId,
+                                item.platform,
+                                "scheduled",
+                              )
                             }
                           >
                             Schedule
                           </button>
                         ) : null}
-                        {post.status === "scheduled" ? (
+                        {item.status === "scheduled" ? (
                           <button
                             type="button"
                             className="text-[10px] font-medium text-sky-800 underline"
                             onClick={() =>
-                              updatePostStatus(post.id, "published")
+                              updateVariantStatus(
+                                item.postId,
+                                item.platform,
+                                "published",
+                              )
                             }
                           >
-                            Mark published
+                            Publish now
                           </button>
                         ) : null}
                       </div>

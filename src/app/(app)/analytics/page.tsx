@@ -23,8 +23,13 @@ export default function AnalyticsPage() {
   }, [sliced, activeBrand.followers]);
 
   const maxReach = Math.max(...sliced.map((p) => p.reach), 1);
-  const published = brandPosts.filter((p) => p.status === "published");
-  const topPosts = [...published].slice(0, 3);
+  const topPosts = brandPosts
+    .flatMap((p) =>
+      p.variants
+        .filter((v) => v.status === "published")
+        .map((v) => ({ id: `${p.id}-${v.platform}`, caption: v.caption })),
+    )
+    .slice(0, 3);
 
   function downloadReport() {
     const lines = [
